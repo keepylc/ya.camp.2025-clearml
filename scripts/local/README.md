@@ -11,6 +11,7 @@ export CLEARML_HOST_IP=<host-ip-reachable-from-containers>
 export CLEARML_API_ACCESS_KEY=<access-key>
 export CLEARML_API_SECRET_KEY=<secret-key>
 export SERVING_ID=<serving-controller-id>   # only for start-serving.sh
+export MODEL_ID=<published_output_model_id>
 ```
 
 Never commit real credentials. Keep them in your shell or an untracked env file.
@@ -92,7 +93,12 @@ The task is enqueued to `services` and produces the
 ```bash
 clearml-serving create --name "Amazon Reviews"
 export SERVING_ID=<id-printed-by-create>
-./scripts/local/start-serving.sh
+```
+
+Publish the trained OutputModel in the ClearML UI and set `MODEL_ID` to its ID,
+then configure auto-update:
+
+```bash
 clearml-serving --id "$SERVING_ID" model auto-update \
   --engine sklearn \
   --endpoint sentiment_analyze \
@@ -103,8 +109,33 @@ clearml-serving --id "$SERVING_ID" model auto-update \
   --preprocess mlops-example/mlops_example/preprocessing.py
 ```
 
-Publish the trained OutputModel in the ClearML UI before relying on
-auto-update.
+Before starting inference, add the technical `healthcheck` endpoint. Run this
+from `mlops-example/` so `.venv/bin/clearml-serving` resolves:
+
+```bash
+(
+  cd mlops-example
+  .venv/bin/clearml-serving --id "$SERVING_ID" model add --engine sklearn --endpoint healthcheck --model-id "$MODEL_ID" --version 1
+)
+```
+
+Then start inference from the repository root:
+
+```bash
+./scripts/local/start-serving.sh
+```
+
+If inference was already running, restart it after adding the endpoint:
+
+```bash
+docker restart clearml-serving-inference
+```
+
+`healthcheck` is a technical endpoint required by a ClearML Serving 1.3.5
+startup bug: with only `model auto-update`, the control task's `endpoints`
+config stays empty and the inference sync thread dies with `ZeroDivisionError`
+in `_update_serving_plot()`. A manual endpoint keeps `endpoints` non-empty.
+`sentiment_analyze` remains the endpoint used by the app.
 
 ## 9. Start Streamlit
 
