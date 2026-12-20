@@ -17,6 +17,7 @@ docker run -d \
   -e CLEARML_AGENT_UPDATE_VERSION="==4.0.17" \
   -e CLEARML_AGENT_DEFAULT_BASE_DOCKER=python:3.11.13-slim-bookworm \
   -e CLEARML_AGENT_EXTRA_DOCKER_ARGS="--network clearml_bagel" \
+  -e CLEARML_AGENT_DOCKER_HOST_MOUNT="${HOME}/.clearml-agent:/root/.clearml" \
   -e CLEARML_WORKER_ID=clearml-services \
   -v /var/run/docker.sock:/var/run/docker.sock \
   -v "${HOME}/.clearml-agent:/root/.clearml" \
