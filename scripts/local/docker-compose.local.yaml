@@ -1,0 +1,7 @@
+services:
+  apiserver:
+    environment:
+      CLEARML__fileserver__url: http://${CLEARML_HOST_IP}:8081
+  webserver:
+    environment:
+      CLEARML_FILES_HOST: http://${CLEARML_HOST_IP}:8081
