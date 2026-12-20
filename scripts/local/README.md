@@ -90,7 +90,6 @@ The task is enqueued to `services` and produces the
 ## 8. Create and start Serving
 
 ```bash
-cd mlops-example
 clearml-serving create --name "Amazon Reviews"
 export SERVING_ID=<id-printed-by-create>
 ./scripts/local/start-serving.sh
@@ -101,7 +100,7 @@ clearml-serving --id "$SERVING_ID" model auto-update \
   --project "Amazon reviews demo" \
   --name "TF-IDF Vectorize BernoulliNB" \
   --max-versions 5 \
-  --preprocess mlops_example/preprocessing.py
+  --preprocess mlops-example/mlops_example/preprocessing.py
 ```
 
 Publish the trained OutputModel in the ClearML UI before relying on
@@ -110,9 +109,11 @@ auto-update.
 ## 9. Start Streamlit
 
 ```bash
-cd mlops-example
-export MODEL_API_URL=http://localhost:8082/serve/sentiment_analyze/<version>
-streamlit run app.py --server.port 8501
+(
+  cd mlops-example
+  export MODEL_API_URL=http://localhost:8082/serve/sentiment_analyze/<version>
+  streamlit run app.py --server.port 8501
+)
 ```
 
 Open http://localhost:8501.
