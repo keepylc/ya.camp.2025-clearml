@@ -55,7 +55,7 @@ The agent joins the `services` queue as `clearml-services`.
 
 ```bash
 cd mlops-example
-uv venv --python 3.11 .venv
+uv venv --clear --python 3.11 .venv
 source .venv/bin/activate
 uv pip install -e . streamlit requests
 cd ..
