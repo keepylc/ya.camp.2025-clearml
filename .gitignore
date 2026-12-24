@@ -3,3 +3,8 @@ __pycache__
 *.pkl
 /.quarto/
 docs
+
+# Generated public ClearML config/secrets
+scripts/public/generated/
+scripts/public/*.generated.conf
+scripts/public/.env.public
