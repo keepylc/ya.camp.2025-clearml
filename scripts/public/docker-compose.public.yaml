@@ -11,7 +11,7 @@ services:
     environment:
       CLEARML__apiserver__files__default_storage__fileserver: "https://files.clearml.kylc.ru"
       CLEARML__apiserver__files__default_storage__base_url: "https://files.clearml.kylc.ru"
-      WEBSERVER__fileBaseUrl: "https://files.clearml.kylc.ru/"
+      WEBSERVER__fileBaseUrl: '"https://files.clearml.kylc.ru/"'
       WEBSERVER__useFilesProxy: "true"
 
   async_delete:
